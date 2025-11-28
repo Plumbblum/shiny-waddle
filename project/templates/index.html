@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Области Украины</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: #f5f7fa;
+    }
+
+    h2 {
+        text-align: center;
+        margin-top: 40px;
+        color: #333;
+        font-weight: 600;
+    }
+
+    .container {
+        max-width: 600px;
+        margin: 30px auto;
+        padding: 10px;
+    }
+
+    .region {
+        display: block;
+        padding: 15px 20px;
+        margin: 10px 0;
+        background: white;
+        border-radius: 8px;
+        border: 1px solid #e0e0e0;
+        text-decoration: none;
+        color: #333;
+        font-size: 18px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+        transition: all 0.2s ease;
+    }
+
+    .region:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        background: #f0f4ff;
+        border-color: #c0d4ff;
+    }
+</style>
+
+</head>
+<body>
+
+<h2>Выберите область</h2>
+
+<div class="container">
+    {% for r in regions %}
+        <a class="region" href="/region/{{ r }}">{{ r }}</a>
+    {% endfor %}
+</div>
+
+</body>
+</html>

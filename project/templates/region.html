@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>{{ region }}</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: #eef2f7;
+    }
+
+    .wrapper {
+        max-width: 500px;
+        margin: 40px auto;
+        background: white;
+        padding: 30px 40px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        border: 1px solid #e0e0e0;
+    }
+
+    h2, h3 {
+        text-align: center;
+        color: #333;
+        margin-top: 0;
+    }
+
+    label {
+        font-weight: 600;
+        color: #444;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        margin-bottom: 20px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+    }
+
+    #save-btn {
+        width: 100%;
+        padding: 12px;
+        font-size: 17px;
+        border: none;
+        background: #4a80ff;
+        color: white;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    .store-card {
+        background: #f7f9ff;
+        border: 1px solid #d5defc;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+    }
+
+    .back {
+        text-decoration: none;
+        color: #4a80ff;
+        display: block;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="wrapper">
+
+    <a class="back" href="/">← Вернуться назад</a>
+
+    <h2>Добавить магазин в: {{ region }}</h2>
+
+    <label>Название
+        <input id="store-name" type="text">
+    </label>
+
+    <label>Bitcoin
+        <input id="store-address" type="text">
+    </label>
+
+    <label>Url
+        <input id="store-url" type="text">
+    </label>
+
+    <button id="save-btn">Сохранить</button>
+
+    <hr><br>
+
+    <h3>Список магазинов</h3>
+
+    {% if stores %}
+        {% for s in stores %}
+            <div class="store-card">
+                <strong>{{ s.name }}</strong><br>
+                Адрес: {{ s.address }}<br>
+                Url: {{ s.url }}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p style="text-align:center; color:#666;">Пока нет магазинов.</p>
+    {% endif %}
+
+</div>
+
+<script>
+document.getElementById("save-btn").addEventListener("click", () => {
+    const store = {
+        name: document.getElementById("store-name").value,
+        address: document.getElementById("store-address").value,
+        url: document.getElementById("store-url").value
+    };
+
+    if (!store.name.trim()) {
+        alert("Введите название магазина"); 
+        return;
+    }
+
+    fetch("/save", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ region: "{{ region }}", store })
+    })
+    .then(r => r.json())
+    .then(() => {
+        location.reload(); // обновляет страницу и выводит новый магазин
+    });
+});
+</script>
+
+</body>
+</html>
